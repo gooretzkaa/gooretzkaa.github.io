@@ -59,6 +59,28 @@ showSlide(0);
 find('#prev').onclick = () => showSlide(current - 1);
 find('#next').onclick = () => showSlide(current + 1);
 
+const cover = find('.cover');
+cover.style.touchAction = 'pan-y pinch-zoom';
+let swipeStart = null;
+
+cover.addEventListener('touchstart', event => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+
+cover.addEventListener('touchcancel', () => {
+  swipeStart = null;
+});
+
+cover.addEventListener('touchend', event => {
+  if (!swipeStart) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - swipeStart.clientX;
+  const dy = end.clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  showSlide(current + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
 const photos = [...new Set([8,40,33,34,11,7,19,41,...Array.from({length:45},(_,i)=>i)])];
 const dialog = find('dialog');
 let photo = 0;
