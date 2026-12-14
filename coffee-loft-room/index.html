@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Loft Room — кофейня на Нахимовском проспекте, 22</title>
+<meta name="description" content="Кофе свежей обжарки, авторские рафы, ягодные чаи и круассаны в Москве. Меню, цены и маршрут до кофейни.">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="cup" viewBox="0 0 48 48"><path d="M4 19h32c0 13-5 19-16 19S4 31 4 19ZM36 21c12-4 10 10-3 10M3 42h35M14 14c-6-5 6-7 1-12m8 12c-6-5 6-7 1-12"/></symbol>
+</svg>
+<header>
+<a class="logo" href="#home"><svg><use href="#cup"/></svg>Coffee Loft Room</a>
+<nav id="links"><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#offers">Акции</a><a href="#photos">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" href="tel:+79263451205"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4C12 24 0 10 4 3Z"/></svg>+7 926 345-12-05</a>
+<button id="burger" aria-controls="links" aria-expanded="false" aria-label="Навигация"></button>
+</header>
+<main id="home">
+<section class="hero">
+<div class="intro">
+<a class="rating" href="#reviews">Рейтинг 5,0 <i></i> 103 отзыва на Яндекс Картах</a>
+<h1>Coffee<svg viewBox="0 0 80 74" aria-hidden="true"><path d="M9 35Q16 15 21 5M28 46 61 19M39 64 74 59"/></svg><br>Loft Room</h1>
+<p>Кофе свежей обжарки, авторские напитки и&nbsp;тёплые круассаны на&nbsp;Нахимовском.</p>
+<div class="actions"><a class="btn" href="#menu">Смотреть меню</a><a class="btn outline" href="#contacts"><svg><use href="#pin"/></svg>Как добраться</a></div>
+<div class="details"><a href="#contacts"><svg><use href="#pin"/></svg>Нахимовский проспект, 22</a><span><svg><use href="#clock"/></svg><span id="hours">Ежедневно до 21:00</span></span></div>
+</div>
+<div class="cover">
+<img id="heroPhoto" src="41.jpg" alt="Латте и круассан у стойки Coffee Loft Room" fetchpriority="high">
+<div class="controls"><button aria-label="Предыдущий кадр" id="prev">‹</button><button aria-label="Следующий кадр" id="next">›</button><div id="dots"></div></div>
+</div>
+</section>
+<div class="ribbon"><span>Свежая обжарка</span><span>Авторский кофе</span><span>С собой</span><span>Можно с собакой</span><span>Свежая выпечка</span></div>
+<section class="block" id="menu"><h2>Меню</h2><div class="filters"></div><div class="drinks"></div></section>
+<section class="block split" id="about">
+<img loading="lazy" src="1.jpg" alt="Бариста готовит заказ у стойки">
+<div><h2>О кофейне</h2><p>Заходите за эспрессо по пути на работу или оставайтесь на кофе с хрустящим круассаном. В небольшом зале играет тихая музыка, а за столиком можно отдохнуть и зарядить телефон.</p>
+<p>Помимо классики готовим сырный раф, рафы «Фундук и шоколад» и «Малина и кокос», капучино с халвой и латте с солёной карамелью.</p>
+<p>Можно с собакой. Есть туалет, оплата картой и скидка на еду.</p></div></section>
+<section class="block" id="offers"><h2>Сезонные предложения</h2><div class="promos">
+<article><img src="2.jpg" loading="lazy" alt="Восемь вкусов горячего чая"><div><h3>Ягодные чаи из Сибири</h3><p>Восемь вкусов из свежезамороженных ягод и фруктов без искусственных ароматизаторов и консервантов.</p><small>9 ноября 2026 — 31 марта 2027</small></div></article>
+<article><img loading="lazy" src="3.jpg" alt="Зимнее меню"><div><h3>Зимние новинки</h3><p>Вишнёвый брауни, печёная груша с пряностями, «Тайга» и горячий шоколад с красным апельсином.</p><small>3 декабря 2026 — 1 марта 2027</small></div></article>
+</div></section>
+<section class="block" id="photos"><h2>В Coffee Loft Room</h2><div class="gallery"></div><button class="btn outline" id="more">Показать ещё</button></section>
+<section class="block" id="reviews"><h2>Отзывы гостей</h2><a class="rating" href="https://yandex.ru/maps/org/3705965667/reviews/">Рейтинг 5,0 <i></i> 103 отзыва на Яндекс Картах</a>
+<div class="quotes"><blockquote>«Очень вкусный кофе и круассаны»<cite>Olga Polyanskaya · 13 ноября</cite></blockquote><blockquote>«Крохотное, приятное кафе. Хорошо, тихо.»<cite>Tuco R. · 12 ноября</cite></blockquote><blockquote>«Хорошее место, чтобы взять с собой вкусный кофе!»<cite>V · 12 декабря</cite></blockquote><blockquote>«Зал небольшой, но посадочных мест хватает. Внутри чисто и светло.»<cite>Александра Овчинникова · 6 декабря</cite></blockquote></div></section>
+<section class="block split" id="contacts"><div><h2>Как нас найти</h2>
+<h3>Москва, Нахимовский проспект, 22</h3>
+<div class="entrance"><img loading="lazy" src="11.jpg" alt="Вход в кофейню с улицы"><p>Вход в середине дома, со стороны Нахимовского проспекта. Ориентир — вывеска Coffee над дверью.</p></div>
+<p>Пн–Пт &nbsp; 08:00–21:00<br>Сб–Вс &nbsp; 09:00–21:00</p>
+<a class="phone" href="tel:+79263451205">+7 926 345-12-05</a>
+<p><a class="btn" href="https://yandex.ru/maps/?rtext=~55.669567%2C37.588760&amp;rtt=pd"><svg><use href="#pin"/></svg>Построить маршрут</a></p></div>
+<iframe loading="lazy" title="Coffee Loft Room на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?ll=37.588760%2C55.669567&amp;z=17&amp;pt=37.588760%2C55.669567%2Cpm2rdm" allowfullscreen></iframe></section>
+</main>
+<footer><a class="logo" href="#home"><svg><use href="#cup"/></svg>Coffee Loft Room</a><a href="https://yandex.ru/maps/org/3705965667/">Яндекс Карты</a></footer>
+<dialog aria-label="Просмотр фотографий"><button id="close" aria-label="Закрыть">×</button><button id="back" aria-label="Предыдущее фото">‹</button><img alt="Фото кофейни"><button id="forward" aria-label="Следующее фото">›</button></dialog>
+</body></html>
