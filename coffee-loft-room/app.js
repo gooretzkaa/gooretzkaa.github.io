@@ -45,13 +45,19 @@ let current = 0;
 function showSlide(index) {
   current = (index + slides.length) % slides.length;
   const [id, label] = slides[current];
-  find('#heroPhoto').src = id + '.jpg';
-  find('#heroPhoto').alt = label;
+  const hero = find('#heroPhoto');
+  hero.src = id + '.jpg';
+  hero.dataset.frame = id;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hero.animate([{opacity: 0.65}, {opacity: 1}], {duration: 300});
+  }
+  hero.alt = label;
   [...find('#dots').children].forEach((dot,i) => dot.classList.toggle('current',i === current));
 }
-slides.forEach(([,label],i) => {
+slides.forEach(([id,label],i) => {
   const dot = document.createElement('button');
   dot.setAttribute('aria-label', label);
+  dot.innerHTML = `<img alt="" src="${id}.jpg">`;
   dot.onclick = () => showSlide(i);
   find('#dots').append(dot);
 });
@@ -59,48 +65,66 @@ showSlide(0);
 find('#prev').onclick = () => showSlide(current - 1);
 find('#next').onclick = () => showSlide(current + 1);
 
-const cover = find('.cover');
-cover.style.touchAction = 'pan-y pinch-zoom';
-let swipeStart = null;
-
-cover.addEventListener('touchstart', event => {
-  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
-}, { passive: true });
-
-cover.addEventListener('touchcancel', () => {
-  swipeStart = null;
-});
-
-cover.addEventListener('touchend', event => {
-  if (!swipeStart) return;
-  const end = event.changedTouches[0];
-  const dx = end.clientX - swipeStart.clientX;
-  const dy = end.clientY - swipeStart.clientY;
-  swipeStart = null;
-  if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-  showSlide(current + (dx < 0 ? 1 : -1));
-}, { passive: true });
+function enableSwipe(element, move) {
+  let start = null;
+  element.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  element.addEventListener('touchcancel', () => {
+    start = null;
+  });
+  element.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    const button = event.target.closest('button');
+    if (button && Math.hypot(dx, dy) < 10 && event.cancelable) {
+      event.preventDefault();
+      button.click();
+      return;
+    }
+    if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    move(dx < 0 ? 1 : -1);
+  }, { passive: false });
+}
+enableSwipe(find('.hero'), step => showSlide(current + step));
 
 const photos = [...new Set([8,40,33,34,11,7,19,41,...Array.from({length:45},(_,i)=>i)])];
 const dialog = find('dialog');
+const gallery = find('.gallery');
+const mobileGallery = matchMedia('(max-width: 740px), (pointer: coarse)');
 let photo = 0;
+enableSwipe(dialog, step => showPhoto(photo + step));
 function showPhoto(index) {
   photo = (index + photos.length) % photos.length;
   find('dialog img').src = photos[photo] + '.jpg';
   if (!dialog.open) dialog.showModal();
 }
-function loadPhotos() {
-  const start = find('.gallery').childElementCount;
-  photos.slice(start,start+8).forEach((id,i) => {
-    const button = document.createElement('button');
-    button.innerHTML = `<img loading="lazy" src="${id}.jpg" alt="Coffee Loft Room — фото ${start+i+1}">`;
-    button.onclick = () => showPhoto(start+i);
-    find('.gallery').append(button);
+photos.forEach((id, index) => {
+  const button = document.createElement('button');
+  button.innerHTML = `<img loading="lazy" src="${id}.jpg" alt="Coffee Loft Room — фото ${index+1}">`;
+  button.onclick = () => showPhoto(index);
+  gallery.append(button);
+});
+let visiblePhotos = 8;
+function updateGallery() {
+  gallery.classList.toggle('carousel', mobileGallery.matches);
+  [...gallery.children].forEach((button, index) => {
+    button.hidden = !mobileGallery.matches && index >= visiblePhotos;
   });
-  if (find('.gallery').childElementCount === photos.length) find('#more').remove();
+  find('#more').hidden = mobileGallery.matches || visiblePhotos >= photos.length;
 }
-loadPhotos();
-find('#more').onclick = loadPhotos;
+updateGallery();
+mobileGallery.addEventListener('change', updateGallery);
+find('#more').onclick = () => {
+  visiblePhotos += 8;
+  updateGallery();
+};
+dialog.onclose = () => {
+  if (mobileGallery.matches) gallery.scrollLeft = gallery.children[photo].offsetLeft;
+};
 find('#close').onclick = () => dialog.close();
 find('#back').onclick = () => showPhoto(photo-1);
 find('#forward').onclick = () => showPhoto(photo+1);
