@@ -74,7 +74,15 @@ small,cite{font-size:.9rem;color:#765c4d;white-space:nowrap}
 #offers{border-bottom:1px solid var(--line)}
 .rating i{width:4px;height:4px;border-radius:50%;background:currentColor}
 article{gap:24px}
-article img{width:35%;border-radius:14px}
+.poster{flex:0 0 35%;cursor:zoom-in;border-radius:14px}
+.poster img{width:100%;aspect-ratio:2/3;display:block;border-radius:inherit}
+dialog.posters img{width:min(92vw,54svh,640px);max-width:none;max-height:none}
+@media(max-width:740px){
+  dialog.posters img{width:min(94vw,48svh)}
+  dialog.posters #back,dialog.posters #forward{top:auto;bottom:2svh}
+  dialog.posters #back{left:calc(50% - 58px)}
+  dialog.posters #forward{right:calc(50% - 58px)}
+}
 article small{white-space:normal}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
 .gallery button{border-radius:18px;overflow:hidden}
@@ -123,7 +131,7 @@ footer{padding:32px var(--pad);background:var(--ink);color:var(--paper)}
   .logo{font-size:1.12rem}
   header .phone{padding:9px 13px}
   .promos{grid-template-columns:1fr;gap:28px}
-  article img{max-width:165px}
+  .poster{max-width:165px}
   .details{gap:14px;font-size:.86rem}
   .details a{padding-left:14px}
   .controls{gap:8px}

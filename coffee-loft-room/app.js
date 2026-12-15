@@ -95,17 +95,31 @@ const photos = [...new Set([8,40,33,34,11,7,19,41,...Array.from({length:45},(_,i
 const dialog = find('dialog');
 const gallery = find('.gallery');
 const mobileGallery = matchMedia('(max-width: 740px), (pointer: coarse)');
+const posters = find('.promos').querySelectorAll('.poster');
 let photo = 0;
+const thumbnails = gallery.children;
+let collection = thumbnails;
+function openViewer(source, index) {
+  collection = source;
+  dialog.classList.toggle('posters', source === posters);
+  showPhoto(index);
+}
+posters.forEach((button, index) => {
+  button.onclick = () => openViewer(posters, index);
+});
 enableSwipe(dialog, step => showPhoto(photo + step));
 function showPhoto(index) {
-  photo = (index + photos.length) % photos.length;
-  find('dialog img').src = photos[photo] + '.jpg';
+  photo = (index + collection.length) % collection.length;
+  const thumbnail = collection[photo].querySelector('img');
+  const enlarged = dialog.querySelector('img');
+  enlarged.src = thumbnail.src;
+  enlarged.alt = thumbnail.alt;
   if (!dialog.open) dialog.showModal();
 }
 photos.forEach((id, index) => {
   const button = document.createElement('button');
   button.innerHTML = `<img loading="lazy" src="${id}.jpg" alt="Coffee Loft Room — фото ${index+1}">`;
-  button.onclick = () => showPhoto(index);
+  button.onclick = () => openViewer(thumbnails, index);
   gallery.append(button);
 });
 let visiblePhotos = 8;
@@ -123,7 +137,9 @@ find('#more').onclick = () => {
   updateGallery();
 };
 dialog.onclose = () => {
-  if (mobileGallery.matches) gallery.scrollLeft = gallery.children[photo].offsetLeft;
+  if (collection === thumbnails && mobileGallery.matches) {
+    gallery.scrollLeft = thumbnails[photo].offsetLeft;
+  }
 };
 find('#close').onclick = () => dialog.close();
 find('#back').onclick = () => showPhoto(photo-1);
