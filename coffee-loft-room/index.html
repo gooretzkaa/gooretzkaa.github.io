@@ -9,7 +9,9 @@
 <script defer src="app.js"></script>
 </head>
 <body>
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<filter id="detail" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 12 -1 0 -1 0" divisor="8" preserveAlpha="true"/></filter>
+<symbol id="star" viewBox="0 0 20 20"><path d="M10 1l2.8 5.7 6.3.9-4.55 4.45 1.1 6.25L10 15.35 4.35 18.3l1.1-6.25L.9 7.6l6.3-.9Z"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="cup" viewBox="0 0 48 48"><path d="M4 19h32c0 13-5 19-16 19S4 31 4 19ZM36 21c12-4 10 10-3 10M3 42h35M14 14c-6-5 6-7 1-12m8 12c-6-5 6-7 1-12"/></symbol>
@@ -45,14 +47,42 @@
 <img loading="lazy" src="1.jpg" alt="Бариста готовит заказ у стойки">
 <div><h2>О кофейне</h2><p>Заходите за эспрессо по пути на работу или оставайтесь на кофе с хрустящим круассаном. В небольшом зале играет тихая музыка, а за столиком можно отдохнуть и зарядить телефон.</p>
 <p>Помимо классики готовим сырный раф, рафы «Фундук и шоколад» и «Малина и кокос», капучино с халвой и латте с солёной карамелью.</p>
-<p>Можно с собакой. Есть туалет, оплата картой и скидка на еду.</p></div></section>
+</div>
+<ul class="services" aria-label="Услуги и удобства">
+  <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14l-2 15H7L5 6Zm-1 0h16M6 6l1-3h10l1 3M6 10h12M7 17h10"/></svg>Кофе с собой</li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 14c2-1 2-4 5-4s3 3 5 4c5 5 0 8-3 6q-2-1-4 0c-3 2-8-1-3-6ZM4 8a1.6 2 0 1 0 .1 0M9 3a1.6 2 0 1 0 .1 0M15 3a1.6 2 0 1 0 .1 0M20 8a1.6 2 0 1 0 .1 0"/></svg>Можно с собакой</li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M6 3a1.4 1.4 0 1 0 .1 0M18 3a1.4 1.4 0 1 0 .1 0M3 15V9h6v6M5 12v9m2-9v9m11-12-3 8h6l-3-8Zm-1 8v4m2-4v4"/></svg>Туалет</li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3ZM13 6l-4 6h6l-4 5M11 19h2"/></svg>Зарядка для телефона</li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21C4 13 13 3 21 3c0 11-5 17-14 14m-4 4L15 9"/></svg>Чай</li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h14v4a7 7 0 0 1-14 0ZM17 10h2a3 3 0 0 1 0 6h-2M3 21h15M7 6V3m4 3V2m4 4V3"/></svg>Кофе</li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12V3h9l10 10-9 9L3 12ZM7 6a1.2 1.2 0 1 0 .1 0M10 15l6-3M11 11h.2M15 16h.2"/></svg>Скидка на еду</li>
+  <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M6 15h4"/></svg>Оплата картой</li>
+</ul></section>
 <section class="block" id="offers"><h2>В этом сезоне</h2><div class="promos">
 <article><button class="poster" aria-haspopup="dialog"><img src="2.jpg" loading="lazy" alt="Восемь вкусов горячего чая"></button><div><h3>Ягодные чаи из Сибири</h3><p>Восемь вкусов из свежезамороженных ягод и фруктов без искусственных ароматизаторов и консервантов.</p><small>9 ноября 2026 — 31 марта 2027</small></div></article>
 <article><button class="poster" aria-haspopup="dialog"><img loading="lazy" src="3.jpg" alt="Зимнее меню"></button><div><h3>Зимние новинки</h3><p>Вишнёвый брауни, печёная груша с пряностями, «Тайга» и горячий шоколад с красным апельсином.</p><small>3 декабря 2026 — 1 марта 2027</small></div></article>
 </div></section>
 <section class="block" id="photos"><h2>Атмосфера</h2><div class="gallery"></div><button class="btn outline" id="more">Показать ещё</button></section>
-<section class="block" id="reviews"><h2>Отзывы гостей</h2><a class="rating" href="https://yandex.ru/maps/org/3705965667/reviews/">Рейтинг 5,0 <i></i> 103 отзыва на Яндекс Картах</a>
-<div class="quotes"><blockquote>«Очень вкусный кофе и круассаны»<cite>Olga Polyanskaya · 13 ноября</cite></blockquote><blockquote>«Крохотное, приятное кафе. Хорошо, тихо.»<cite>Tuco R. · 12 ноября</cite></blockquote><blockquote>«Хорошее место, чтобы взять с собой вкусный кофе!»<cite>V · 12 декабря</cite></blockquote><blockquote>«Зал небольшой, но посадочных мест хватает. Внутри чисто и светло.»<cite>Александра Овчинникова · 6 декабря</cite></blockquote></div></section>
+<section class="block" id="reviews">
+  <div class="review-heading">
+    <div><h2>Отзывы гостей</h2>
+      <a class="rating" href="https://yandex.ru/maps/org/3705965667/reviews/"><strong>5,0</strong><svg class="stars" viewBox="0 0 116 20" role="img" aria-label="5 из 5"><use href="#star" x="0" width="20" height="20"/><use href="#star" x="24" width="20" height="20"/><use href="#star" x="48" width="20" height="20"/><use href="#star" x="72" width="20" height="20"/><use href="#star" x="96" width="20" height="20"/></svg><span>104 отзыва на Яндекс Картах</span></a>
+    </div>
+    <div class="review-controls">
+      <button aria-label="Предыдущий отзыв" aria-controls="guest-list">‹</button>
+      <button aria-label="Следующий отзыв" aria-controls="guest-list">›</button>
+    </div>
+  </div>
+  <div class="quotes" id="guest-list">
+    <figure><figcaption><span aria-hidden="true">С</span><div>Софья<small>9 августа</small></div></figcaption><svg class="stars" viewBox="0 0 116 20" role="img" aria-label="5 из 5"><use href="#star" x="0" width="20" height="20"/><use href="#star" x="24" width="20" height="20"/><use href="#star" x="48" width="20" height="20"/><use href="#star" x="72" width="20" height="20"/><use href="#star" x="96" width="20" height="20"/></svg><blockquote>Готовят здесь вкусный кофе! Часто беру на банановом молоке или бамбл кофе. Баристы очень милые и приветливые</blockquote></figure>
+    <figure><figcaption><span aria-hidden="true">OP</span><div>Olga Polyanskaya<small>13 ноября</small></div></figcaption><svg class="stars" viewBox="0 0 116 20" role="img" aria-label="5 из 5"><use href="#star" x="0" width="20" height="20"/><use href="#star" x="24" width="20" height="20"/><use href="#star" x="48" width="20" height="20"/><use href="#star" x="72" width="20" height="20"/><use href="#star" x="96" width="20" height="20"/></svg><blockquote>Очень вкусный кофе и круассаны</blockquote></figure>
+    <figure><figcaption><span aria-hidden="true">АО</span><div>Александра Овчинникова<small>6 декабря</small></div></figcaption><svg class="stars" viewBox="0 0 116 20" role="img" aria-label="5 из 5"><use href="#star" x="0" width="20" height="20"/><use href="#star" x="24" width="20" height="20"/><use href="#star" x="48" width="20" height="20"/><use href="#star" x="72" width="20" height="20"/><use href="#star" x="96" width="20" height="20"/></svg><blockquote>Зал небольшой, но посадочных мест хватает. Внутри чисто и светло.</blockquote></figure>
+    <figure><figcaption><span aria-hidden="true">V</span><div>V<small>12 декабря</small></div></figcaption><svg class="stars" viewBox="0 0 116 20" role="img" aria-label="5 из 5"><use href="#star" x="0" width="20" height="20"/><use href="#star" x="24" width="20" height="20"/><use href="#star" x="48" width="20" height="20"/><use href="#star" x="72" width="20" height="20"/><use href="#star" x="96" width="20" height="20"/></svg><blockquote>Хорошее место, чтобы взять с собой вкусный кофе!</blockquote></figure>
+    <figure><figcaption><span aria-hidden="true">TR</span><div>Tuco R.<small>12 ноября</small></div></figcaption><svg class="stars" viewBox="0 0 116 20" role="img" aria-label="5 из 5"><use href="#star" x="0" width="20" height="20"/><use href="#star" x="24" width="20" height="20"/><use href="#star" x="48" width="20" height="20"/><use href="#star" x="72" width="20" height="20"/><use href="#star" x="96" width="20" height="20"/></svg><blockquote>Крохотное, приятное кафе. Хорошо, тихо.</blockquote></figure>
+    <figure><figcaption><span aria-hidden="true">А</span><div>Агафия<small>4 августа</small></div></figcaption><svg class="stars" viewBox="0 0 116 20" role="img" aria-label="5 из 5"><use href="#star" x="0" width="20" height="20"/><use href="#star" x="24" width="20" height="20"/><use href="#star" x="48" width="20" height="20"/><use href="#star" x="72" width="20" height="20"/><use href="#star" x="96" width="20" height="20"/></svg><blockquote>очень уютная кофейня, милая бариста приготовила мне очень вкусный эспрессо тоник! выпечка тоже отличная</blockquote></figure>
+  </div>
+  <a class="btn outline" href="https://yandex.ru/maps/org/3705965667/reviews/">Все отзывы на Яндекс Картах</a>
+</section>
 <section class="block split" id="contacts"><div><h2>Как нас найти</h2>
 <h3>Москва, Нахимовский проспект, 22</h3>
 <div class="entrance"><img loading="lazy" src="11.jpg" alt="Вход в кофейню с улицы"><p>Вход в середине дома, со стороны Нахимовского проспекта. Ориентир — вывеска Coffee над дверью.</p></div>
